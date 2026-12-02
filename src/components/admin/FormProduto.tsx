@@ -109,6 +109,11 @@ export function FormProduto({
           <input type="checkbox" name="frete_gratis" defaultChecked={p?.frete_gratis ?? false} /> Frete grátis (a loja paga o frete)
         </label>
         <label>
+          Frete embutido no preço (R$)
+          <small>Ex.: 80,00. Frete grátis até esse valor: se o SEDEX couber, sai grátis por SEDEX; se não, grátis pelo mais barato e o cliente paga só o que passar</small>
+          <input name="frete_embutido" defaultValue={preco(p?.frete_embutido)} inputMode="decimal" placeholder="80,00" />
+        </label>
+        <label>
           Peso embalado (kg) *
           <input name="peso_kg" defaultValue={p?.peso_kg ? String(p.peso_kg).replace(".", ",") : ""} inputMode="decimal" placeholder="12,5" />
         </label>

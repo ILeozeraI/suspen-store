@@ -68,6 +68,8 @@ supabase/
   015_nomes_seo.sql      nomes para o Google: "Kit Suspensão Rosca Slim Completo <carro> com Amortecedores" e resumo com o que vem
                          no kit (4 amortecedores reduzidos com tubos de rosca, 4 molas e 4 batentes); slug não muda
   016_sku_kits_completos.sql  SKU final dos kits completos: SS-SLIM-GOLG5 vira SS-SLIMC-GOLG5-4
+  017_frete_embutido.sql coluna frete_embutido (R$ de frete no preço, por unidade); kits rosca slim: R$ 80, 14 kg,
+                         caixa 20x30x40 e fornecedor Formula (se já cadastrado em /admin/fornecedores)
 public/
   googlef3704ecf39541f9e.html  verificação do Google Search Console (conta suspenstoreoficial@gmail.com). **Não apagar.**
   marca/                 logo (original, transparente e só o texto para o cabeçalho)
@@ -82,7 +84,8 @@ src/
   app/fornecedor/        área do fornecedor: vendas, comissão, fretes, saldo e etiquetas para imprimir
   app/checkout/          checkout em 3 etapas (dados → entrega → pagamento)
   app/pedido/[acesso]/   página do cliente acompanhar o pedido (Pix, boleto, rastreio)
-  app/api/frete/         cotação de frete (um pacote por fornecedor)
+  app/api/frete/         cotação de frete do checkout (um pacote por fornecedor); frete/simular: página do produto e carrinho
+  components/CalculoFrete.tsx  campo de CEP com prazo e preço de cada envio (página do produto e carrinho)
   app/api/pagamento/     cria o pedido e o pagamento (recalcula tudo no servidor)
   app/api/mercadopago/webhook/  confirmação de pagamento do Mercado Pago
   lib/checkout.ts        valida carrinho, cota frete, confere CPF
@@ -157,6 +160,13 @@ acrescentar uma linha nesse SQL.
 - **Frete:** um pacote por fornecedor, cotado do CEP dele até o cliente (igual Mercado Livre). Quem paga é escolhido por
   fornecedor: cliente, loja (grátis pro cliente, fornecedor não vê) ou fornecedor (grátis pro cliente, desconta do repasse).
   Produto com "frete grátis" faz a loja pagar o envio mais barato daquele pacote.
+- **Frete embutido** (ideia do João, aplicada em 02/12/2026; `lib/frete/pacotes.ts`): cada kit tem um valor de frete
+  já embutido no preço (`frete_embutido`, R$ por unidade; kits rosca slim: R$ 80; 2 kits = R$ 160). Qualquer envio até
+  esse valor sai **grátis**: se o SEDEX couber, o cliente recebe grátis por SEDEX; se não, grátis pelo mais barato
+  (PAC ou outra transportadora) e paga só **o que passar** do valor embutido para receber mais rápido. Se nem o mais
+  barato couber (Norte e Nordeste), continua grátis e a loja cobre a diferença. O cliente vê isso ao digitar o CEP na
+  página do produto ou no carrinho (só aparece quando o produto tem fornecedor, peso e caixa). Se o Gilberto ou o
+  João não gostarem quando testarem, ajustar aqui.
 - **Etiqueta:** a loja paga no Melhor Envio (conta com e-mail oficial do Gilberto) e o fornecedor imprime na área dele.
 - **Área do fornecedor:** vê o que vendeu, valor vendido, comissão, fretes da conta dele, saldo e etiquetas. **Não vê
   dados do cliente e não cadastra produtos** (a loja opera tudo). O acesso aos dados é só por funções do banco
@@ -274,9 +284,8 @@ acrescentar uma linha nesse SQL.
 - [ ] **Vercel Pro** (24/11/2026): decidido ficar na Vercel (Pro US$ 20/mês) e passar o Supabase para o Pro só quando
   crescer; VPS fica como plano B. O cartão virtual pré-pago do Mercado Pago foi recusado ("only credit and debit
   cards"); o João vai usar o cartão de débito físico, que chega em 25/11. Fazer o upgrade em Settings > Billing.
-- [ ] **Frete grátis** (Gilberto, 16/11/2026): embutir um valor fixo de frete no preço do kit (exemplo dele: R$ 80) e
-  mostrar "frete grátis" pelo PAC; quem quiser SEDEX paga o **SEDEX inteiro** (hoje o código cobra só a diferença
-  SEDEX − PAC: ajustar). Simulação de 17/11 (Formula → capitais, kit 14 kg, caixa 20x30x40, `scripts/cotacao-capitais.mjs`):
+- [x] **Frete grátis** (Gilberto, 16/11/2026; regra final do João em 02/12, ver "Frete embutido" nas decisões):
+  aplicado no código. Falta: cadastrar a Formula em `/admin/fornecedores` e rodar `017_frete_embutido.sql`. Simulação de 17/11 (Formula → capitais, kit 14 kg, caixa 20x30x40, `scripts/cotacao-capitais.mjs`):
   SP capital R$ 46,51 (só SEDEX), interior SP R$ 58,41, Sul/Sudeste/Centro-Oeste R$ 80,71, BA/MT R$ 91,36,
   CE/PE/PA/TO R$ 102,94, resto do Norte e Nordeste R$ 125,10. Falta o Gilberto decidir o valor.
 

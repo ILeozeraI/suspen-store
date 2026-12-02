@@ -3,6 +3,7 @@ import Link from "next/link";
 import { OQueVemNoKit, SelosConfianca } from "@/components/InfoKit";
 import { notFound } from "next/navigation";
 import { BotaoAdicionar } from "@/components/BotaoAdicionar";
+import { CalculoFrete } from "@/components/CalculoFrete";
 import { CartaoProduto } from "@/components/CartaoProduto";
 import { GaleriaProduto } from "@/components/GaleriaProduto";
 import { linkWhatsApp } from "@/data/loja";
@@ -63,6 +64,7 @@ export default async function PaginaProduto({ params }: { params: Promise<{ slug
                 {p.precoAntigo && <s>{formatarPreco(p.precoAntigo)}</s>}
                 <strong>{formatarPreco(p.preco)}</strong>
                 <small>Em até 12x no cartão pelo Mercado Pago, ou Pix e boleto</small>
+                {p.freteEmbutido ? <span className="frete-gratis-selo">Frete grátis para todo o Brasil</span> : null}
               </>
             ) : (
               <>
@@ -84,6 +86,9 @@ export default async function PaginaProduto({ params }: { params: Promise<{ slug
               Tirar dúvida sobre aplicação
             </a>
           </div>
+
+          {/* Só aparece quando o produto já tem fornecedor, peso e caixa (sem isso o Melhor Envio não cota) */}
+          {p.fornecedorId && p.pesoKg && <CalculoFrete itens={[{ slug: p.slug, quantidade: 1 }]} />}
 
           <SelosConfianca />
 

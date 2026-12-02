@@ -92,6 +92,7 @@ export async function salvarProduto(form: FormData) {
   const fornecedorId = String(form.get("fornecedor_id") ?? "") || null;
   const custo = lerPreco(form.get("custo"));
   const freteGratis = form.get("frete_gratis") === "on";
+  const freteEmbutido = lerPreco(form.get("frete_embutido"));
   const pesoTxt = String(form.get("peso_kg") ?? "").trim().replace(",", ".");
   const pesoKg = pesoTxt ? Number(pesoTxt) : null;
   const altura = lerInteiro(form.get("altura_cm"));
@@ -112,6 +113,7 @@ export async function salvarProduto(form: FormData) {
   if (ordem === "invalido") voltarCom(origem, "Ordem precisa ser um número inteiro (ou vazio).");
   if (!fornecedorId) voltarCom(origem, "Escolha o fornecedor.");
   if (custo === "invalido") voltarCom(origem, "Custo inválido. Exemplo: 900,00");
+  if (freteEmbutido === "invalido") voltarCom(origem, "Frete embutido inválido. Exemplo: 80,00");
   if (pesoKg !== null && (!Number.isFinite(pesoKg) || pesoKg <= 0 || pesoKg > 300)) voltarCom(origem, "Peso inválido. Exemplo: 12,5");
   if (altura === "invalido" || largura === "invalido" || comprimento === "invalido")
     voltarCom(origem, "Medidas da caixa em centímetros, número inteiro.");
@@ -163,6 +165,7 @@ export async function salvarProduto(form: FormData) {
     ordem: ordem ?? 0,
     fornecedor_id: fornecedorId,
     frete_gratis: freteGratis,
+    frete_embutido: freteEmbutido,
     peso_kg: pesoKg,
     altura_cm: altura || null,
     largura_cm: largura || null,

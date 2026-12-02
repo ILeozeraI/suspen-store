@@ -32,6 +32,7 @@ export type Produto = {
   fotosExtras?: string[];
   fornecedorId?: string | null;
   freteGratis?: boolean;
+  freteEmbutido?: number | null; // R$ de frete já embutido no preço, por unidade (frete grátis até esse valor)
   pesoKg?: number | null;
   alturaCm?: number | null;
   larguraCm?: number | null;

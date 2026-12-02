@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { CalculoFrete } from "@/components/CalculoFrete";
 import { useCarrinho } from "@/components/CarrinhoProvider";
 import { linkWhatsApp } from "@/data/loja";
 import { formatarPreco, type Produto } from "@/data/produtos";
@@ -89,12 +90,16 @@ export function CarrinhoCliente({ produtos }: { produtos: Produto[] }) {
           </div>
           <div className="resumo__linha">
             <span>Frete</span>
-            <span>Calculado no fechamento</span>
+            <span>{linhas.every((l) => l.produto.fornecedorId && l.produto.pesoKg) ? "Calcule abaixo" : "Calculado no fechamento"}</span>
           </div>
           <div className="resumo__linha resumo__total">
             <span>Total</span>
             <span>{todosComPreco ? formatarPreco(total) : "A consultar"}</span>
           </div>
+
+          {linhas.every((l) => l.produto.fornecedorId && l.produto.pesoKg) && (
+            <CalculoFrete itens={linhas.map((l) => ({ slug: l.slug, quantidade: l.quantidade }))} />
+          )}
 
           {pagamentoOnline && (
             <Link

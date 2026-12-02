@@ -26,6 +26,7 @@ export type LinhaProduto = {
   fotos_extras: string[] | null;
   fornecedor_id: string | null;
   frete_gratis: boolean;
+  frete_embutido: number | null;
   peso_kg: number | null;
   altura_cm: number | null;
   largura_cm: number | null;
@@ -52,6 +53,7 @@ export function deLinha(l: LinhaProduto): Produto {
     fotosExtras: l.fotos_extras ?? [],
     fornecedorId: l.fornecedor_id ?? null,
     freteGratis: l.frete_gratis ?? false,
+    freteEmbutido: l.frete_embutido === null || l.frete_embutido === undefined ? null : Number(l.frete_embutido),
     pesoKg: l.peso_kg === null || l.peso_kg === undefined ? null : Number(l.peso_kg),
     alturaCm: l.altura_cm ?? null,
     larguraCm: l.largura_cm ?? null,

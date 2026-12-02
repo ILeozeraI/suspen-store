@@ -11,7 +11,7 @@ export { ErroFrete };
 
 export type ItemEntrada = { slug: string; quantidade: number };
 
-export async function validarCarrinho(entrada: unknown): Promise<ItemPacote[]> {
+export async function validarCarrinho(entrada: unknown, { exigirPreco = true } = {}): Promise<ItemPacote[]> {
   if (!Array.isArray(entrada) || entrada.length === 0) throw new ErroCheckout("Carrinho vazio.");
   if (entrada.length > 30) throw new ErroCheckout("Carrinho com itens demais.");
   const catalogo = await listarProdutos();
@@ -24,7 +24,7 @@ export async function validarCarrinho(entrada: unknown): Promise<ItemPacote[]> {
   return [...juntos].map(([slug, quantidade]) => {
     const produto = catalogo.find((p) => p.slug === slug);
     if (!produto) throw new ErroCheckout("Um dos produtos saiu do catálogo. Atualize o carrinho.");
-    if (!produto.preco) throw new ErroCheckout(`"${produto.nome}" ainda não tem preço no site. Finalize pelo WhatsApp.`);
+    if (exigirPreco && !produto.preco) throw new ErroCheckout(`"${produto.nome}" ainda não tem preço no site. Finalize pelo WhatsApp.`);
     if (produto.estoque !== null && produto.estoque !== undefined && quantidade > produto.estoque)
       throw new ErroCheckout(
         produto.estoque === 0 ? `"${produto.nome}" esgotou.` : `Só temos ${produto.estoque} unidade(s) de "${produto.nome}".`
