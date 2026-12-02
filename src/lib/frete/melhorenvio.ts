@@ -15,6 +15,10 @@ const CONTATO = process.env.ME_EMAIL_CONTATO || "contato@suspenstore.com.br";
 export const freteSimulado = !TOKEN && process.env.FRETE_SIMULADO === "true";
 export const freteConfigurado = Boolean(TOKEN) || freteSimulado;
 
+// Transportadoras oferecidas ao cliente (02/12/2026: só Correios, PAC e SEDEX, como o Gilberto e o João combinaram;
+// o Melhor Envio devolve também Jadlog, Loggi, Azul etc.). Para liberar outras, acrescente o nome aqui.
+const TRANSPORTADORAS = ["Correios"];
+
 export type ProdutoCotacao = {
   id: string;
   largura: number;
@@ -105,7 +109,7 @@ export async function cotar(deCep: string, paraCep: string, produtos: ProdutoCot
     options: { receipt: false, own_hand: false },
   });
   return resp
-    .filter((o) => !o.error && (o.custom_price || o.price))
+    .filter((o) => !o.error && (o.custom_price || o.price) && TRANSPORTADORAS.includes(o.company?.name ?? ""))
     .map((o) => ({
       id: o.id,
       nome: o.name,

@@ -16,8 +16,6 @@ export async function POST(req: Request) {
   } catch (e) {
     if (e instanceof ErroCheckout || e instanceof ErroFrete) return NextResponse.json({ erro: e.message }, { status: 400 });
     console.error(e);
-    // TEMPORÁRIO (02/12/2026): detalhe do erro para diagnóstico; remover depois
-    const detalhe = String(e instanceof Error ? e.message : e).replace(/Bearer\s+\S+/g, "").slice(0, 200);
-    return NextResponse.json({ erro: "Não consegui calcular o frete agora. Tente de novo ou fale no WhatsApp.", detalhe }, { status: 502 });
+    return NextResponse.json({ erro: "Não consegui calcular o frete agora. Tente de novo ou fale no WhatsApp." }, { status: 502 });
   }
 }

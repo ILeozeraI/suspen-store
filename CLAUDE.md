@@ -68,6 +68,8 @@ supabase/
   015_nomes_seo.sql      nomes para o Google: "Kit Suspensão Rosca Slim Completo <carro> com Amortecedores" e resumo com o que vem
                          no kit (4 amortecedores reduzidos com tubos de rosca, 4 molas e 4 batentes); slug não muda
   016_sku_kits_completos.sql  SKU final dos kits completos: SS-SLIM-GOLG5 vira SS-SLIMC-GOLG5-4
+  018_permissoes_servidor.sql  permissão da chave secreta (service_role) nas tabelas; sem isso o servidor não lê
+                         fornecedores nem cria pedidos ("permission denied", corrigido em 02/12/2026)
   017_frete_embutido.sql coluna frete_embutido (R$ de frete no preço, por unidade); kits rosca slim: R$ 80, 14 kg,
                          caixa 20x30x40 e fornecedor Formula (se já cadastrado em /admin/fornecedores)
 public/
@@ -166,7 +168,10 @@ acrescentar uma linha nesse SQL.
   (PAC ou outra transportadora) e paga só **o que passar** do valor embutido para receber mais rápido. Se nem o mais
   barato couber (Norte e Nordeste), continua grátis e a loja cobre a diferença. O cliente vê isso ao digitar o CEP na
   página do produto ou no carrinho (só aparece quando o produto tem fornecedor, peso e caixa). Se o Gilberto ou o
-  João não gostarem quando testarem, ajustar aqui.
+  João não gostarem quando testarem, ajustar aqui. Transportadoras: **só Correios (PAC e SEDEX)**, lista em
+  `lib/frete/melhorenvio.ts` (`TRANSPORTADORAS`). Em 02/12/2026 a Formula foi cadastrada (comissão ainda 0, a definir)
+  e o `017` rodado: os 35 kits têm R$ 80, 14 kg, caixa 20x30x40 e fornecedor Formula. A `SUPABASE_SECRET_KEY` da
+  Vercel estava inválida e foi trocada pela secret key nova do Supabase (02/12/2026).
 - **Etiqueta:** a loja paga no Melhor Envio (conta com e-mail oficial do Gilberto) e o fornecedor imprime na área dele.
 - **Área do fornecedor:** vê o que vendeu, valor vendido, comissão, fretes da conta dele, saldo e etiquetas. **Não vê
   dados do cliente e não cadastra produtos** (a loja opera tudo). O acesso aos dados é só por funções do banco
@@ -285,7 +290,7 @@ acrescentar uma linha nesse SQL.
   crescer; VPS fica como plano B. O cartão virtual pré-pago do Mercado Pago foi recusado ("only credit and debit
   cards"); o João vai usar o cartão de débito físico, que chega em 25/11. Fazer o upgrade em Settings > Billing.
 - [x] **Frete grátis** (Gilberto, 16/11/2026; regra final do João em 02/12, ver "Frete embutido" nas decisões):
-  aplicado no código. Falta: cadastrar a Formula em `/admin/fornecedores` e rodar `017_frete_embutido.sql`. Simulação de 17/11 (Formula → capitais, kit 14 kg, caixa 20x30x40, `scripts/cotacao-capitais.mjs`):
+  aplicado no código e no banco (02/12). Falta a comissão da Formula em `/admin/fornecedores`. Simulação de 17/11 (Formula → capitais, kit 14 kg, caixa 20x30x40, `scripts/cotacao-capitais.mjs`):
   SP capital R$ 46,51 (só SEDEX), interior SP R$ 58,41, Sul/Sudeste/Centro-Oeste R$ 80,71, BA/MT R$ 91,36,
   CE/PE/PA/TO R$ 102,94, resto do Norte e Nordeste R$ 125,10. Falta o Gilberto decidir o valor.
 
