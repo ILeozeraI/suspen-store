@@ -287,7 +287,9 @@ acrescentar uma linha nesse SQL.
   site > Webhooks > Configurar notificações, modo produção, URL `https://www.suspenstore.com.br/api/mercadopago/webhook`,
   evento "Pagamentos". A assinatura secreta vai direto para `MP_WEBHOOK_SECRET` na Vercel (nunca por mensagem).
 - [x] **Vercel Pro** (feito em 04/12/2026): plano Pro ativo, pago com cartão de crédito Visa. Cartões do Mercado Pago
-  (virtual e físico) foram recusados porque a Vercel os lê como pré-pagos. Supabase vai para o Pro só quando crescer;
+  (virtual e físico) foram recusados porque a Vercel os lê como pré-pagos. **Limite de gasto** (Settings > Spend
+  Management): orçamento extra de US$ 10 com "Pause production deployments" ligado; se passar, o site sai do ar
+  (erro 503) até aumentar o limite ali. Rever quando a loja começar a vender. Supabase vai para o Pro só quando crescer;
   VPS fica como plano B.
 - [x] **Frete grátis** (Gilberto, 16/11/2026; regra final do João em 02/12, ver "Frete embutido" nas decisões):
   aplicado no código e no banco (02/12). Falta a comissão da Formula em `/admin/fornecedores`. Simulação de 17/11 (Formula → capitais, kit 14 kg, caixa 20x30x40, `scripts/cotacao-capitais.mjs`):
