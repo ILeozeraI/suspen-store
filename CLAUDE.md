@@ -25,7 +25,7 @@ suspensão fixa, amortecedores e molas esportivas.
 | Pagamento | Mercado Pago, **Checkout Transparente** (Payment Brick: Pix, cartão 12x, boleto) | Código pronto, **desligado** até ter as chaves |
 | Frete e etiquetas | Melhor Envio: cotação por fornecedor, compra/geração/impressão de etiqueta | Código pronto, falta o token |
 | Fornecedores e vendas | Tabelas no Supabase + painel `/admin/fornecedores`, `/admin/vendas` e área `/fornecedor` | Código pronto (rodar `supabase/002_fornecedores_vendas.sql`) |
-| Hospedagem | Vercel, plano Hobby | No ar em **https://www.suspenstore.com.br** desde 09/11/2026 (o domínio sem www redireciona; suspen-store.vercel.app continua funcionando). Publica sozinho a cada push na `main` |
+| Hospedagem | Vercel, plano **Pro** (desde 04/12/2026) | No ar em **https://www.suspenstore.com.br** desde 09/11/2026 (o domínio sem www redireciona; suspen-store.vercel.app continua funcionando). Publica sozinho a cada push na `main` |
 | Repositório | GitHub (`ILeozeraI/suspen-store`) | Criado |
 
 ## Como rodar no computador
@@ -286,9 +286,9 @@ acrescentar uma linha nesse SQL.
 - [ ] **Webhook do Mercado Pago** (anotado em 24/11/2026): no painel do Mercado Pago > Suas integrações > aplicação do
   site > Webhooks > Configurar notificações, modo produção, URL `https://www.suspenstore.com.br/api/mercadopago/webhook`,
   evento "Pagamentos". A assinatura secreta vai direto para `MP_WEBHOOK_SECRET` na Vercel (nunca por mensagem).
-- [ ] **Vercel Pro** (24/11/2026): decidido ficar na Vercel (Pro US$ 20/mês) e passar o Supabase para o Pro só quando
-  crescer; VPS fica como plano B. O cartão virtual pré-pago do Mercado Pago foi recusado ("only credit and debit
-  cards"); o João vai usar o cartão de débito físico, que chega em 25/11. Fazer o upgrade em Settings > Billing.
+- [x] **Vercel Pro** (feito em 04/12/2026): plano Pro ativo, pago com cartão de crédito Visa. Cartões do Mercado Pago
+  (virtual e físico) foram recusados porque a Vercel os lê como pré-pagos. Supabase vai para o Pro só quando crescer;
+  VPS fica como plano B.
 - [x] **Frete grátis** (Gilberto, 16/11/2026; regra final do João em 02/12, ver "Frete embutido" nas decisões):
   aplicado no código e no banco (02/12). Falta a comissão da Formula em `/admin/fornecedores`. Simulação de 17/11 (Formula → capitais, kit 14 kg, caixa 20x30x40, `scripts/cotacao-capitais.mjs`):
   SP capital R$ 46,51 (só SEDEX), interior SP R$ 58,41, Sul/Sudeste/Centro-Oeste R$ 80,71, BA/MT R$ 91,36,
